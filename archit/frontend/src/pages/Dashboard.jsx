@@ -1,155 +1,270 @@
-import { motion } from "framer-motion"
+import { motion } from "framer-motion";
 
-import SIPCalculator from "../components/SIPCalculator"
-import NetWorth from "../components/NetWorth"
-import RiskMeter from "../components/RiskMeter"
-import AnimatedCharts from "../components/AnimatedCharts"
-import Sidebar from "../components/Sidebar"
-import InvestmentManager from "../components/InvestmentManager"
-import CertificateUpload from "../components/CertificateUpload"
-import PortfolioChart from "../components/PortfolioChart"
-import StatsCard from "../components/StatsCard"
-import AIPortfolioAnalysis from "../components/AIPortfolioAnalysis"
+import SIPCalculator from "../components/SIPCalculator";
+import NetWorth from "../components/NetWorth";
+import RiskMeter from "../components/RiskMeter";
+import AnimatedCharts from "../components/AnimatedCharts";
+import Sidebar from "../components/Sidebar";
+import InvestmentManager from "../components/InvestmentManager";
+import CertificateUpload from "../components/CertificateUpload";
+import PortfolioChart from "../components/PortfolioChart";
+import StatsCard from "../components/StatsCard";
+import AIPortfolioAnalysis from "../components/AIPortfolioAnalysis";
 
-export default function Dashboard(){
+export default function Dashboard() {
+  const investments = [];
 
- const investments = []   // prevents reduce() error in NetWorth
+  return (
+    <div style={styles.layout}>
+      {/* Animated Background */}
+      <div style={styles.bgCircle1}></div>
+      <div style={styles.bgCircle2}></div>
+      <div style={styles.bgCircle3}></div>
 
- return(
+      <Sidebar />
 
- <div style={styles.layout}>
+      <div style={styles.container}>
+        {/* Header */}
 
- <Sidebar/>
+        <motion.div
+          initial={{ opacity: 0, y: -40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          style={styles.header}
+        >
+          <div>
+            <h1 style={styles.title}>AI Investment Dashboard</h1>
 
- <div style={styles.container}>
+            <p style={styles.subtitle}>
+              Smart Portfolio Management • AI Insights • Wealth Tracking
+            </p>
+          </div>
 
- <motion.h1
- style={styles.title}
- initial={{opacity:0,y:-20}}
- animate={{opacity:1,y:0}}
- transition={{duration:0.5}}
- >
- AI Investment Dashboard
- </motion.h1>
+          <motion.div
+            style={styles.profile}
+            whileHover={{ scale: 1.05 }}
+          >
+            🚀 Premium Analytics
+          </motion.div>
+        </motion.div>
 
- {/* TOP GRID */}
+        {/* TOP GRID */}
 
- <div style={styles.grid}>
+        <div style={styles.grid}>
+          <PremiumCard delay={0.1}>
+            <NetWorth investments={investments} />
+          </PremiumCard>
 
- <motion.div style={styles.card} whileHover={{scale:1.03}}>
- <NetWorth investments={investments}/>
- </motion.div>
+          <PremiumCard delay={0.2}>
+            <RiskMeter />
+          </PremiumCard>
 
- <motion.div style={styles.card} whileHover={{scale:1.03}}>
- <RiskMeter/>
- </motion.div>
+          <PremiumCard delay={0.3}>
+            <StatsCard />
+          </PremiumCard>
 
- <motion.div style={styles.card} whileHover={{scale:1.03}}>
- <StatsCard/>
- </motion.div>
+          <PremiumCard delay={0.4}>
+            <PortfolioChart />
+          </PremiumCard>
+        </div>
 
- <motion.div style={styles.card} whileHover={{scale:1.03}}>
- <PortfolioChart/>
- </motion.div>
+        {/* Charts */}
 
- </div>
+        <LargeCard delay={0.5}>
+          <AnimatedCharts />
+        </LargeCard>
 
- {/* CHART */}
+        {/* SIP */}
 
- <motion.div
- style={styles.largeCard}
- whileHover={{scale:1.01}}
- >
- <AnimatedCharts/>
- </motion.div>
+        <LargeCard delay={0.6}>
+          <SIPCalculator />
+        </LargeCard>
 
- {/* SIP */}
+        {/* AI */}
 
- <motion.div
- style={styles.largeCard}
- whileHover={{scale:1.01}}
- >
- <SIPCalculator/>
- </motion.div>
+        <LargeCard delay={0.7}>
+          <AIPortfolioAnalysis />
+        </LargeCard>
 
- {/* AI ANALYSIS */}
+        {/* Investments */}
 
- <motion.div
- style={styles.largeCard}
- whileHover={{scale:1.01}}
- >
- <AIPortfolioAnalysis/>
- </motion.div>
+        <LargeCard delay={0.8}>
+          <InvestmentManager />
+        </LargeCard>
 
- {/* INVESTMENT MANAGER */}
+        {/* Upload */}
 
- <motion.div
- style={styles.largeCard}
- whileHover={{scale:1.01}}
- >
- <InvestmentManager/>
- </motion.div>
-
- {/* CERTIFICATE UPLOAD */}
-
- <motion.div
- style={styles.largeCard}
- whileHover={{scale:1.01}}
- >
- <CertificateUpload/>
- </motion.div>
-
- </div>
-
- </div>
-
- )
-
+        <LargeCard delay={0.9}>
+          <CertificateUpload />
+        </LargeCard>
+      </div>
+    </div>
+  );
 }
 
-const styles={
+/* Premium Small Card */
 
- layout:{
-  display:"flex",
-  background:"#020617",
-  minHeight:"100vh",
-  color:"white"
- },
-
- container:{
-  flex:1,
-  padding:"40px"
- },
-
- title:{
-  marginBottom:"30px",
-  fontSize:"32px",
-  fontWeight:"bold"
- },
-
- grid:{
-  display:"grid",
-  gridTemplateColumns:"repeat(4,1fr)",
-  gap:"20px"
- },
-
- card:{
-  padding:"25px",
-  borderRadius:"20px",
-  background:"rgba(255,255,255,0.05)",
-  backdropFilter:"blur(20px)",
-  border:"1px solid rgba(255,255,255,0.1)",
-  boxShadow:"0 10px 40px rgba(0,0,0,0.4)"
- },
-
- largeCard:{
-  marginTop:"25px",
-  padding:"25px",
-  borderRadius:"20px",
-  background:"rgba(255,255,255,0.05)",
-  backdropFilter:"blur(20px)",
-  border:"1px solid rgba(255,255,255,0.1)",
-  boxShadow:"0 10px 40px rgba(0,0,0,0.4)"
- }
-
+function PremiumCard({ children, delay }) {
+  return (
+    <motion.div
+      style={styles.card}
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay }}
+      whileHover={{
+        scale: 1.03,
+        boxShadow: "0px 20px 60px rgba(99,102,241,0.35)",
+      }}
+    >
+      {children}
+    </motion.div>
+  );
 }
+
+/* Premium Large Card */
+
+function LargeCard({ children, delay }) {
+  return (
+    <motion.div
+      style={styles.largeCard}
+      initial={{ opacity: 0, y: 40 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay }}
+      whileHover={{
+        scale: 1.01,
+        boxShadow: "0px 20px 80px rgba(59,130,246,0.25)",
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+const styles = {
+  layout: {
+    display: "flex",
+    minHeight: "100vh",
+    background:
+      "linear-gradient(135deg,#020617,#0f172a,#111827,#1e293b)",
+    color: "#fff",
+    position: "relative",
+    overflow: "hidden",
+  },
+
+  container: {
+    flex: 1,
+    padding: "35px",
+    zIndex: 2,
+  },
+
+  header: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: "35px",
+  },
+
+  title: {
+    fontSize: "40px",
+    fontWeight: "800",
+    margin: 0,
+    background:
+      "linear-gradient(90deg,#60a5fa,#818cf8,#22d3ee)",
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+  },
+
+  subtitle: {
+    color: "#94a3b8",
+    marginTop: "8px",
+    fontSize: "15px",
+  },
+
+  profile: {
+    padding: "14px 24px",
+    borderRadius: "16px",
+    background:
+      "linear-gradient(135deg,#4f46e5,#06b6d4)",
+    fontWeight: "600",
+    cursor: "pointer",
+    boxShadow: "0px 10px 40px rgba(99,102,241,0.4)",
+  },
+
+  grid: {
+    display: "grid",
+    gridTemplateColumns:
+      "repeat(auto-fit,minmax(280px,1fr))",
+    gap: "24px",
+  },
+
+  card: {
+    padding: "24px",
+    borderRadius: "24px",
+
+    background: "rgba(255,255,255,0.06)",
+
+    backdropFilter: "blur(25px)",
+
+    border: "1px solid rgba(255,255,255,0.08)",
+
+    boxShadow: "0px 10px 40px rgba(0,0,0,0.3)",
+
+    transition: "all 0.3s ease",
+  },
+
+  largeCard: {
+    marginTop: "24px",
+
+    padding: "28px",
+
+    borderRadius: "24px",
+
+    background: "rgba(255,255,255,0.06)",
+
+    backdropFilter: "blur(25px)",
+
+    border: "1px solid rgba(255,255,255,0.08)",
+
+    boxShadow: "0px 10px 40px rgba(0,0,0,0.3)",
+
+    transition: "all 0.3s ease",
+  },
+
+  /* Background Effects */
+
+  bgCircle1: {
+    position: "absolute",
+    width: "350px",
+    height: "350px",
+    background: "#3b82f6",
+    filter: "blur(160px)",
+    opacity: 0.15,
+    top: "-100px",
+    left: "-100px",
+    borderRadius: "50%",
+  },
+
+  bgCircle2: {
+    position: "absolute",
+    width: "400px",
+    height: "400px",
+    background: "#8b5cf6",
+    filter: "blur(180px)",
+    opacity: 0.12,
+    right: "-100px",
+    top: "150px",
+    borderRadius: "50%",
+  },
+
+  bgCircle3: {
+    position: "absolute",
+    width: "300px",
+    height: "300px",
+    background: "#06b6d4",
+    filter: "blur(150px)",
+    opacity: 0.1,
+    bottom: "-50px",
+    left: "40%",
+    borderRadius: "50%",
+  },
+};
